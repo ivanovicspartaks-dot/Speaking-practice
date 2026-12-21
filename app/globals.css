@@ -13,3 +13,5 @@
 .tutorial-copy{flex:1;min-width:0}.tutorial-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;font-weight:750;color:#287452}.tutorial-copy h2{margin:5px 0 5px;font-size:16px;line-height:1.35;letter-spacing:-.2px}.tutorial-copy p{margin:0;color:#849087;font-size:12px;line-height:1.5}
 .tutorial-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border-radius:11px;background:#176b4b;color:white;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;transition:background .15s}.tutorial-link:hover{background:#10583d}
 @media(max-width:600px){.tutorial-card{padding:17px;gap:12px;align-items:flex-start;flex-wrap:wrap}.tutorial-icon{width:40px;height:40px;flex-basis:40px}.tutorial-copy{flex:1 1 calc(100% - 55px)}.tutorial-copy h2{font-size:14px}.tutorial-link{width:100%}}
+
+.video-caption-overlay{position:absolute;z-index:2;left:5%;right:5%;bottom:5%;padding:10px 14px;border-radius:9px;background:rgba(0,0,0,.76);color:#fff;text-align:center;font-size:clamp(12px,2vw,19px);font-weight:650;line-height:1.4;pointer-events:none;text-shadow:0 1px 2px #000}
