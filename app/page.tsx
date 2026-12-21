@@ -44,6 +44,17 @@ export default function Home(){
   <aside className="side-stack"><section className="panel"><div className="panel-head"><div className="panel-title">Your transcript</div><div className="pill"><FileText size={13}/> Editable</div></div><div className="panel-body"><textarea className="transcript-area" value={transcript} onChange={e=>setTranscript(e.target.value)} placeholder="Your transcript will appear here. You can edit the text after recording." aria-label="Editable transcript"/><div className="controls" style={{flexWrap:"wrap"}}><button className="btn btn-primary" onClick={copy} disabled={!transcript.trim()}>{copied?<Check size={14}/>:<Copy size={14}/>} {copied?"Copied":"Copy text"}</button><button className="btn" onClick={()=>exportText(false)} disabled={!transcript.trim()}><Download size={14}/> TXT</button><button className="btn" onClick={()=>exportText(true)} disabled={!transcript.trim()}><Download size={14}/> Word</button></div><div className="notice" style={{marginTop:15}}>Review and correct your transcript before copying. Recognition accuracy depends on your microphone, browser and speaking conditions.</div></div></section>
    <section className="panel"><div className="panel-head"><div className="panel-title">How it works</div></div><div className="panel-body"><div className="steps"><div className="step"><div className="step-icon"><Camera size={15}/></div><div><strong>Choose your mode</strong><span>Record video with your camera or use microphone-only voice mode.</span></div></div><div className="step"><div className="step-icon"><Circle size={14}/></div><div><strong>Start speaking</strong><span>Allow device access and record for up to one hour.</span></div></div><div className="step"><div className="step-icon"><Captions size={15}/></div><div><strong>See your words</strong><span>Enable captions to follow the English transcript as you speak.</span></div></div><div className="step"><div className="step-icon"><Download size={15}/></div><div><strong>Keep your practice</strong><span>Download your recording and copy or export your transcript.</span></div></div></div></div></section>
   </aside></div>
+  <section className="tutorial-card">
+    <div className="tutorial-icon"><Video size={21}/></div>
+    <div className="tutorial-copy">
+      <div className="tutorial-eyebrow">Video tutorial</div>
+      <h2>How to work with the speaking video recording</h2>
+      <p>Watch a short guide to learn how to use the video recording feature.</p>
+    </div>
+    <a className="tutorial-link" href="https://youtu.be/xXVY7yTh2qo?si=oy8UbfVMHmSIm-4_" target="_blank" rel="noopener noreferrer">
+      Watch tutorial <span aria-hidden="true">↗</span>
+    </a>
+  </section>
   <footer className="footer">Speaking practice · English speaking workspace<br/>Recordings stay in your browser. Camera and microphone access are requested only when you start recording.</footer>
  </main>
 }
