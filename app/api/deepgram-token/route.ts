@@ -16,7 +16,9 @@ export async function POST() {
     });
 
     if (!response.ok) {
-      return Response.json({ error: "Could not authorise the transcription service." }, { status: response.status === 401 || response.status === 403 ? 502 : 503, headers: { "Cache-Control": "no-store" } });
+      const details = await response.json().catch(() => ({})) as { err_msg?: string; message?: string; err_code?: string };
+      const message = details.err_msg || details.message || (response.status === 401 ? "The Deepgram API key is invalid." : response.status === 403 ? "The Deepgram API key lacks permission to create live-caption tokens. It needs Member-level access." : "Deepgram could not issue a live-caption token.");
+      return Response.json({ error: message, code: details.err_code || "DEEPGRAM_AUTH_ERROR" }, { status: response.status === 401 || response.status === 403 ? 502 : 503, headers: { "Cache-Control": "no-store" } });
     }
 
     const data = await response.json() as { access_token?: string };
